@@ -139,9 +139,9 @@ function viewBot(){return `<h1>Помощник</h1><div id="chat">${chat.map(m=
 <div style="margin-top:10px">${["Что полить сегодня?","Расскажи про монстеру","Чем подкормить томаты?","Почему желтеют листья алоэ?"].map(x=>`<button class="btn ghost sm" style="margin:0 6px 6px 0" onclick="ask('${x}')">${x}</button>`).join("")}</div>`}
 function render(){
  const y=window.scrollY,key=showForm?"f":openId?"d"+openId:tab;if(!openId)confirmId=null;const a=document.getElementById("app");
- a.innerHTML=showForm?viewForm():openId?viewDetail():tab==="today"?viewToday():tab==="plants"?viewPlants():tab==="bot"?viewBot():viewInfo();
- if(!showForm&&!openId&&tab!=="info"&&tab!=="bot")a.innerHTML+=`<button class="btn fab" onclick="editId=null;showForm=1;render()" aria-label="Добавить">+</button>`;
- const t=[["today","💧","Сегодня"],["plants","🪴","Растения"],["info","📖","Энциклопедия"],["bot","🤖","Помощник"]];
+ a.innerHTML=showForm?viewForm():openId?viewDetail():tab==="today"?viewToday():tab==="plants"?viewPlants():tab==="bot"?viewBot():tab==="scan"?viewScan():viewInfo();
+ if(!showForm&&!openId&&tab!=="info"&&tab!=="bot"&&tab!=="scan")a.innerHTML+=`<button class="btn fab" onclick="editId=null;showForm=1;render()" aria-label="Добавить">+</button>`;
+ const t=[["today","💧","Сегодня"],["plants","🪴","Растения"],["info","📖","Энциклопедия"],["scan","📷","Диагноз"],["bot","🤖","Помощник"]];
  document.getElementById("nav").innerHTML=t.map(([k,i,n])=>`<button class="${tab===k?"on":""}" onclick="tab='${k}';showForm=null;openId=null;render()"><span>${i}</span>${n}</button>`).join("");
  window.scrollTo(0,key===lastView?y:0);lastView=key}
 function isDark(){const d=document.documentElement.dataset.theme;return d?d==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
